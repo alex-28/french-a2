@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbes et pronoms A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly French classroom, playful but tidy — a 25-year-old adult, not a child
+   IDEA: a French "cahier Seyès" school notebook: blue grid lines, red margin, ink pen
+   PICTURE: each game is the picture — big emoji scenes and cards on the notebook page
+   COLOUR and TYPE: paper white, ink blue, margin red, yellow highlighter; Caveat + Nunito
+   LAYOUT: title, tab row of games, one game per view, score in the margin */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#121829);--ink:light-dark(#1d2a6b,#e6eaff);--soft:light-dark(#5a648f,#9aa6d6);
+--line:light-dark(#d5e0f3,#202a48);--line2:light-dark(#eef3fb,#171f36);--red:light-dark(#d93848,#ff6b78);
+--hi:light-dark(#ffe866,#6b5d00);--card:light-dark(#ffffff,#1b2340);--ok:light-dark(#1f8a4c,#5fdc95);--okbg:light-dark(#dff5e7,#173a29);--nobg:light-dark(#fde3e5,#41202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-color:var(--bg);
+background-image:linear-gradient(90deg,transparent 0 calc(max(4vw,14px) - 1px),var(--red) calc(max(4vw,14px) - 1px) max(4vw,14px),transparent max(4vw,14px)),
+linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(var(--line2) 1px,transparent 1px);
+background-size:100% 100%,100% 32px,100% 8px}
+.wrap{max-width:1040px;margin:0 auto;padding:22px max(5vw,20px) 60px calc(max(4vw,14px) + 22px)}
+h1{font:700 clamp(34px,6vw,54px)/1.05 Caveat,cursive;margin:6px 0 4px;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit}
+.sub{color:var(--soft);margin:0 0 18px}
+.top{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.score{font:700 26px Caveat,cursive;color:var(--red);white-space:nowrap}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:800;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+nav a .d{font-size:13px;opacity:.75}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font:700 36px/1.1 Caveat,cursive;margin:14px 0 2px}
+.help{color:var(--soft);margin:0 0 16px;max-width:68ch}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 0 var(--line)}
+.pic{font-size:clamp(72px,14vw,120px);line-height:1;text-align:center;margin:4px 0 8px;filter:drop-shadow(0 6px 0 var(--line))}
+.big{font-size:clamp(24px,4vw,34px);font-weight:800;text-align:center;margin:6px 0}
+.ru{color:var(--soft);text-align:center;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{min-height:52px;min-width:86px;padding:10px 18px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);font-weight:800;font-size:19px;transition:transform .1s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:translateY(1px)}
+.b:focus-visible,nav a:focus-visible,.card:focus-visible,.tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.b.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.b.no{background:var(--nobg);border-color:var(--red);color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.primary{background:var(--ink);color:var(--bg)}
+.fb{min-height:56px;text-align:center;margin-top:14px;font-weight:600}
+.fb .good{color:var(--ok)}.fb .bad{color:var(--red)}
+.bar{height:10px;background:var(--line2);border-radius:9px;overflow:hidden;margin:0 0 16px}.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.say{border:0;background:none;font-size:22px;min-width:44px;min-height:44px;vertical-align:middle}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--red);color:var(--red);padding:0 4px}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.bin{border:2px dashed var(--line);border-radius:16px;padding:14px 8px;min-height:120px;background:var(--bg);text-align:center}
+.bin h3{margin:0 0 6px;font:700 28px Caveat,cursive}
+.bin button{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;margin-bottom:8px}
+.bin ul{list-style:none;padding:0;margin:0;font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{aspect-ratio:1/1;border-radius:16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;text-align:center;padding:6px;font-size:clamp(13px,2.4vw,18px);perspective:600px}
+.card.up{background:var(--card);color:var(--ink)}.card.up .e{font-size:clamp(34px,7vw,58px)}
+.card.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.card .q{font:700 40px Caveat,cursive;opacity:.5}
+.sent{font-size:clamp(21px,3.6vw,28px);font-weight:600;text-align:center;margin:8px 0}
+.sent b{background:linear-gradient(transparent 50%,var(--hi) 50%)}
+.step{font:700 24px Caveat,cursive;color:var(--red);text-align:center}
+.answer{min-height:64px;border-bottom:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px}
+.tile{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;font-size:19px}
+.tile.used{visibility:hidden}
+.hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:var(--soft);font-size:15px;margin-bottom:6px}.hud b{color:var(--ink);font-size:18px}
+.timer{font:700 54px/1 Caveat,cursive;text-align:center;color:var(--red)}
+.stats{display:flex;justify-content:center;gap:24px;font-weight:800;color:var(--soft);flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rules .stage h3{margin:0 0 8px;font:700 28px Caveat,cursive;color:var(--red)}
+.rules table{width:100%;border-collapse:collapse;font-size:15px}.rules td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.rules td:last-child{color:var(--soft);text-align:right}
+.trap{border-left:5px solid var(--red);padding:4px 0 4px 12px;margin:10px 0}
+.burst{position:fixed;pointer-events:none;font-size:30px;animation:fly 1s ease-out forwards;z-index:9}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+.end{text-align:center}.end .pic{margin-top:10px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bins{grid-template-columns:minmax(0,1fr)}.bin{min-height:0}.bin ul{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.b{min-width:70px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div><h1>Verbes + <mark>à / de</mark> · COD / COI</h1>
+<p class="sub">Тренажёр A2 · 7 игр · максимум баллов указан в каждой игре · нажимай 🔊, чтобы послушать произношение</p></div>
+<div class="score" id="score">⭐ 0</div>
+</div>
+<nav id="nav"></nav>
+
+<section id="regles"><h2>Шпаргалка</h2><p class="help">Прочитай перед играми — или возвращайся сюда, если ошибся.</p>
+<div class="rules">
+<div class="stage"><h3>Глагол + à</h3><table id="tA"></table></div>
+<div class="stage"><h3>Глагол + de</h3><table id="tD"></table></div>
+<div class="stage"><h3>Без предлога (COD)</h3><table id="tN"></table>
+<p class="trap"><b>Ловушка для русскоговорящих:</b> aider, attendre, écouter, regarder, chercher, appeler — <u>без</u> предлога, хотя по-русски «помогать <i>кому</i>», «ждать <i>кого</i>», «искать <i>что</i>».</p></div>
+<div class="stage"><h3>Слияние артиклей</h3><table>
+<tr><td>à + le = <b>au</b></td><td>au cinéma</td></tr><tr><td>à + les = <b>aux</b></td><td>aux enfants</td></tr>
+<tr><td>à la, à l' — не меняются</td><td>à la mer, à l'école</td></tr>
+<tr><td>de + le = <b>du</b></td><td>du film</td></tr><tr><td>de + les = <b>des</b></td><td>des araignées</td></tr>
+<tr><td>de la, de l' — не меняются</td><td>de la guitare</td></tr></table>
+<p class="trap">jouer <b>à</b> + игра/спорт (au foot) · jouer <b>de</b> + инструмент (du piano)</p></div>
+<div class="stage"><h3>COD → le, la, l', les</h3>
+<p>Прямое дополнение — <b>без предлога</b>: кого? что?</p>
+<p>Je regarde <b>le film</b> → Je <b>le</b> regarde.<br>J'aide <b>Marie</b> → Je <b>l'</b>aide.<br>J'invite <b>mes amis</b> → Je <b>les</b> invite.</p></div>
+<div class="stage"><h3>COI → lui, leur</h3>
+<p>Косвенное дополнение — <b>с предлогом à</b> (человек): кому?</p>
+<p>Je parle <b>à Paul</b> → Je <b>lui</b> parle.<br>J'écris <b>à mes parents</b> → Je <b>leur</b> écris.</p>
+<p class="trap"><b>Место:</b> перед глаголом. Je <b>ne lui</b> parle <b>pas</b>. · Je <b>lui</b> ai téléphoné. · Je vais <b>lui</b> écrire.</p>
+<p class="trap">penser à, s'intéresser à + человек → <b>à lui / à elle</b>: Je pense à lui.</p></div>
+</div></section>
+
+<section id="tri"><h2>1 · Сортировка</h2><p class="help">Какой предлог нужен этому глаголу? Нажми на правильную коробку.</p>
+<div class="bar"><i id="triBar"></i></div><div class="stage" id="triStage"></div></section>
+
+<section id="images"><h2>2 · Картинки</h2><p class="help">Посмотри на картинку и вставь предлог с артиклем: au, aux, du, de la…</p>
+<div class="bar"><i id="imgBar"></i></div><div class="stage" id="imgStage"></div></section>
+
+<section id="memory"><h2>3 · Мемори</h2><p class="help">Найди пары: картинка ↔ глагол с предлогом. Чем меньше ходов, тем лучше.</p>
+<div class="stats"><span id="memMoves">Ходы: 0</span><span id="memPairs">Баллы: 0 / 8</span></div>
+<div class="stage" style="margin-top:12px"><div class="grid" id="memGrid"></div><div class="row"><button class="b" id="memNew">Новая игра</button></div></div></section>
+
+<section id="cod"><h2>4 · COD или COI?</h2><p class="help">Шаг 1: определи тип дополнения. Шаг 2: выбери местоимение.</p>
+<div class="bar"><i id="codBar"></i></div><div class="stage" id="codStage"></div></section>
+
+<section id="ordre"><h2>5 · Собери фразу</h2><p class="help">Нажимай на слова по порядку. Где стоит местоимение? Нажми на слово в строке ответа, чтобы убрать его.</p>
+<div class="bar"><i id="ordBar"></i></div><div class="stage" id="ordStage"></div></section>
+
+<section id="chrono"><h2>6 · Блиц 60 секунд</h2><p class="help">le, la, l', les, lui или leur? Все 24 вопроса за 60 секунд — успеешь? 1 балл за каждый правильный ответ.</p>
+<div class="stage" id="chStage"></div></section>
+
+<section id="detective"><h2>7 · Детектив</h2><p class="help">Прочитай ответ и угадай, о ком или о чём идёт речь. Местоимение — твоя подсказка!</p>
+<div class="bar"><i id="detBar"></i></div><div class="stage" id="detStage"></div></section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* spread: random order, but the same answer never comes twice in a row */
+const spread=(items,key)=>{const g={};shuf(items).forEach(x=>{(g[key(x)]=g[key(x)]||[]).push(x)});const out=[];let last=null;
+while(true){const cats=Object.keys(g).filter(k=>g[k].length);if(!cats.length)break;const tot=cats.reduce((s,k)=>s+g[k].length,0);
+const top=cats.reduce((a,b)=>g[b].length>g[a].length?b:a);let pick;
+if(top!==last&&g[top].length*2>=tot)pick=top;else{const c=cats.filter(k=>k!==last);if(!c.length)pick=cats[0];else{let r=Math.random()*c.reduce((s,k)=>s+g[k].length,0);pick=c.find(k=>(r-=g[k].length)<0)||c[0]}}
+out.push(g[pick].pop());last=pick}return out};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t.replace(/___/g,''));u.lang='fr-FR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const sayBtn=t=>`<button class="say" data-say="${t.replace(/"/g,'&quot;')}" aria-label="Послушать">🔊</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+const burst=(el)=>{const r=el.getBoundingClientRect();for(let i=0;i<8;i++){const s=document.createElement('span');s.className='burst';s.textContent=['⭐','✨','🥐','🇫🇷'][i%4];s.style.left=r.left+r.width/2+'px';s.style.top=r.top+'px';s.style.setProperty('--x',(Math.random()*240-120)+'px');s.style.setProperty('--y',(-60-Math.random()*120)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}};
+
+/* ---------- scores: max per game, best result kept ---------- */
+const MAX={tri:0,images:0,memory:8,cod:0,ordre:0,chrono:0,detective:0};
+const BEST={};
+const loadBest=()=>{for(const k in MAX){let v=0;try{v=+localStorage.getItem('frA2b_'+k)||0}catch(e){}BEST[k]=Math.min(v,MAX[k])}};
+const total=()=>{let s=0,m=0;for(const k in MAX){s+=BEST[k]||0;m+=MAX[k]}$('#score').innerHTML=`⭐ ${s} / ${m}`;document.querySelectorAll('#nav a').forEach(a=>{const d=a.querySelector('.d');if(d&&a.dataset.id in MAX)d.textContent=(BEST[a.dataset.id]||0)+'/'+MAX[a.dataset.id]})};
+const save=(k,v)=>{if(v>(BEST[k]||0)){BEST[k]=Math.min(v,MAX[k]);try{localStorage.setItem('frA2b_'+k,BEST[k])}catch(e){}}total()};
+const hud=(i,n,pts,max,unit)=>`<div class="hud"><span>${unit||'Вопрос'} <b>${Math.min(i+1,n)}</b> из ${n}</span><span>Баллы <b>${pts}</b> / ${max}</span></div>`;
+const endCard=(stage,key,pts,again)=>{const max=MAX[key];save(key,pts);const pct=pts/max;stage.innerHTML=`<div class="end"><div class="pic">${pct>=1?'🏆':pct>.8?'🥇':pct>.6?'🥐':'💪'}</div><div class="big">${pts} / ${max} баллов</div><p class="ru">${pct>=1?'Parfait ! Максимальный результат!':pct>.8?'Excellent ! Почти идеально.':pct>.6?'Très bien ! Ещё немного практики.':'Courage ! Загляни в шпаргалку и попробуй ещё раз.'}</p><p class="ru">Лучший результат: ${BEST[key]} / ${max}</p><div class="row"><button class="b primary" id="again">Ещё раз (новый порядок)</button></div></div>`;stage.querySelector('#again').onclick=again;if(pct>.8)burst(stage.querySelector('#again'))};
+
+/* ---------- data ---------- */
+const VERBS=[
+['téléphoner','à','📞','звонить (кому)'],['parler','à','🗣️','говорить (с кем)'],['répondre','à','✉️','отвечать (кому)'],['demander','à','🙋','спрашивать (у кого)'],
+['ressembler','à','👨‍👦','быть похожим (на кого)'],['plaire','à','😍','нравиться (кому)'],['penser','à','💭','думать (о ком/чём)'],['écrire','à','✍️','писать (кому)'],
+['obéir','à','🫡','слушаться (кого)'],
+['avoir besoin','de','🆘','нуждаться (в чём)'],['avoir peur','de','😱','бояться (чего)'],['se souvenir','de','🧠','помнить (о чём)'],['s\'occuper','de','🐶','заботиться (о ком)'],
+['rêver','de','🌙','мечтать (о чём)'],['avoir envie','de','🍦','хотеть (чего)'],['profiter','de','🏖️','пользоваться (чем)'],['être content','de','😊','быть довольным (чем)'],['parler','de','📚','говорить (о чём)'],
+['aider','∅','🤝','помогать (кому!)'],['attendre','∅','⏳','ждать (кого)'],['écouter','∅','🎧','слушать (что)'],['regarder','∅','📺','смотреть (что)'],
+['chercher','∅','🔍','искать (что)'],['appeler','∅','📱','звать, звонить (кого)'],['inviter','∅','🎉','приглашать (кого)'],['aimer','∅','❤️','любить (что)'],['payer','∅','💶','платить (за что)']];
+const ex={'à':'qqn / qqch','de':'qqch','∅':'qqn / qqch'};
+const tbl=(p,id)=>{$(id).innerHTML=VERBS.filter(v=>v[1]===p).map(v=>`<tr><td>${v[2]} <b>${v[0]}${p==='∅'?'':' '+p}</b> ${ex[p]}</td><td>${v[3]}</td></tr>`).join('')};
+tbl('à','#tA');tbl('de','#tD');tbl('∅','#tN');
+MAX.tri=VERBS.length;
+
+/* ---------- 1 sort ---------- */
+{let q,i,ok,placed;const st=$('#triStage');
+const start=()=>{q=spread(VERBS,v=>v[1]);i=0;ok=0;placed={'à':[],'de':[],'∅':[]};show()};
+const show=()=>{$('#triBar').style.width=i/q.length*100+'%';if(i>=q.length)return endCard(st,'tri',ok,start);const v=q[i];
+st.innerHTML=hud(i,q.length,ok,MAX.tri)+`<div class="pic">${v[2]}</div><div class="big">${v[0]} ${sayBtn(v[0])}</div><div class="ru">${v[3]}</div>
+<div class="bins">${shuf([['à','+ à'],['de','+ de'],['∅','без предлога']]).map(([k,l])=>`<div class="bin"><button data-k="${k}">${l}</button><ul>${placed[k].map(w=>'<li>'+w+'</li>').join('')}</ul></div>`).join('')}</div><div class="fb" id="triFb"></div>`;
+st.querySelectorAll('.bin button').forEach(b=>b.onclick=()=>{st.querySelectorAll('.bin button').forEach(x=>x.disabled=true);const good=b.dataset.k===v[1];
+const full=v[0]+(v[1]==='∅'?'':' '+v[1]);placed[v[1]].push(full);
+if(good){ok++;b.classList.add('ok');burst(b);$('#triFb').innerHTML=`<span class="good">Bravo ! ${full}</span>`}
+else{b.classList.add('no');$('#triFb').innerHTML=`<span class="bad">Non : <b>${full}</b>${v[1]==='∅'?' — без предлога!':''}</span>`}
+speak(full);setTimeout(()=>{i++;show()},good?900:2000)})};
+start()}
+
+/* ---------- 2 images ---------- */
+const IMG=[
+['🎸','Léa joue ___ guitare.','de la',['de la','à la','du','au']],
+['⚽','Tom joue ___ football.','au',['au','du','à la','de']],
+['🎹','Mon père joue ___ piano.','du',['du','au','de la','des']],
+['🃏','Nous jouons ___ cartes.','aux',['aux','des','au','à la']],
+['🕷️😱','Elle a peur ___ araignées.','des',['des','aux','de la','du']],
+['🐕','Je m\'occupe ___ chien de ma voisine.','du',['du','au','de la','le']],
+['👨‍🏫❓','Les élèves posent une question ___ professeur.','au',['au','du','à la','le']],
+['💻','J\'ai besoin ___ ordinateur de Paul.','de l\'',['de l\'','à l\'','du','l\'']],
+['📝','Il pense ___ examen de demain.','à l\'',['à l\'','de l\'','au','à la']],
+['🎬','On parle ___ film d\'hier.','du',['du','au','le','de la']],
+['🧒🧒','Le clown parle ___ enfants.','aux',['aux','des','les','à la']],
+['🎻','Mon frère joue ___ violon.','du',['du','au','de la','à la']],
+['📞👵','Je téléphone ___ ma grand-mère.','à',['à','de','—','la']],
+['🎾','Elles jouent ___ tennis.','au',['au','du','de la','à']],
+['🔍🔑','Je cherche ___ mes clés.','—',['—','à','de','des']],
+['🏖️','Nous profitons ___ soleil.','du',['du','au','le','de la']],
+['🌊','Je rêve ___ mer.','de la',['de la','à la','du','la']],
+['🚌⏳','J\'attends ___ bus.','le',['le','au','du','à le']]];
+MAX.images=IMG.length;
+{let q,i,ok;const st=$('#imgStage');
+const start=()=>{q=spread(IMG,x=>x[2]);i=0;ok=0;show()};
+const show=()=>{$('#imgBar').style.width=i/q.length*100+'%';if(i>=q.length)return endCard(st,'images',ok,start);const [p,s,a,o]=q[i];
+st.innerHTML=hud(i,q.length,ok,MAX.images)+`<div class="pic">${p}</div><div class="sent" id="imS">${s.replace('___','<span class="gap">?</span>')}</div>
+<div class="row">${shuf(o).map(x=>`<button class="b" data-v="${x.replace(/"/g,'&quot;')}">${x}</button>`).join('')}</div><div class="fb" id="imFb"></div>`;
+st.querySelectorAll('.row .b').forEach(b=>b.onclick=()=>{const good=b.dataset.v===a;st.querySelectorAll('.row .b').forEach(x=>{x.disabled=true;if(x.dataset.v===a)x.classList.add('ok')});
+const full=a==='—'?s.replace(' ___',''):s.replace(a.endsWith("'")?'___ ':'___',a);
+$('#imS').innerHTML=full+' '+sayBtn(full);speak(full);
+if(good){ok++;burst(b);$('#imFb').innerHTML='<span class="good">C\'est ça !</span>'}else{b.classList.add('no');$('#imFb').innerHTML=`<span class="bad">Правильно: ${a==='—'?'без предлога (chercher qqch)':a}</span>`}
+setTimeout(()=>{i++;show()},good?1300:2500)})};
+start()}
+
+/* ---------- 3 memory ---------- */
+const MEM=[['📞','téléphoner à'],['🎸','jouer de'],['⚽','jouer à'],['😱','avoir peur de'],['💭','penser à'],['🆘','avoir besoin de'],['🎧','écouter (∅)'],['⏳','attendre (∅)'],['🤝','aider (∅)'],['🌙','rêver de'],['✉️','répondre à'],['🐶','s\'occuper de']];
+{let open=[],moves=0,pairs=0,lock=false;const g=$('#memGrid');
+const pickSet=()=>{const by=k=>shuf(MEM.filter(m=>m[1].endsWith(k)));const s=[...by(' à').slice(0,3),...by(' de').slice(0,3),...by('(∅)').slice(0,2)];return s};
+const start=()=>{const set=pickSet();const cards=shuf(set.flatMap((m,k)=>[{k,t:'e',v:m[0]},{k,t:'w',v:m[1]}]));
+open=[];moves=0;pairs=0;lock=false;stats();
+g.innerHTML=cards.map((c,n)=>`<button class="card" data-k="${c.k}" data-n="${n}" data-t="${c.t}" data-v="${c.v.replace(/"/g,'&quot;')}" aria-label="Карточка"><span class="q">?</span></button>`).join('');
+g.querySelectorAll('.card').forEach(c=>c.onclick=()=>flip(c))};
+const stats=()=>{$('#memMoves').textContent='Ходы: '+moves+' (идеал — 8)';$('#memPairs').textContent='Баллы: '+pairs+' / '+MAX.memory};
+const face=c=>{c.classList.add('up');c.innerHTML=c.dataset.t==='e'?`<span class="e">${c.dataset.v}</span>`:c.dataset.v};
+const hide=c=>{c.classList.remove('up');c.innerHTML='<span class="q">?</span>'};
+const flip=c=>{if(lock||c.classList.contains('up'))return;face(c);if(c.dataset.t==='w')speak(c.dataset.v.replace(' (∅)',''));open.push(c);
+if(open.length===2){moves++;const [a,b]=open;
+if(a.dataset.k===b.dataset.k){a.classList.add('done');b.classList.add('done');pairs++;burst(b);open=[];
+if(pairs===8){save('memory',8);setTimeout(()=>{g.insertAdjacentHTML('beforeend',`<div style="grid-column:1/-1" class="big">🏆 8 / 8 — gagné en ${moves} coups !</div>`)},400)}}
+else{lock=true;setTimeout(()=>{hide(a);hide(b);open=[];lock=false},1100)}stats()}};
+$('#memNew').onclick=start;start()}
+
+/* ---------- 4 COD / COI ---------- */
+const COD=[
+['J\'écoute <b>la radio</b>.','COD','l\'','Je l\'écoute.'],
+['Je parle <b>à mes parents</b>.','COI','leur','Je leur parle.'],
+['Il aide <b>son frère</b>.','COD','l\'','Il l\'aide.'],
+['Nous téléphonons <b>à Julie</b>.','COI','lui','Nous lui téléphonons.'],
+['Tu regardes <b>les photos</b>.','COD','les','Tu les regardes.'],
+['Elle écrit <b>à ses amis</b>.','COI','leur','Elle leur écrit.'],
+['Ils invitent <b>Marie et Paul</b>.','COD','les','Ils les invitent.'],
+['Vous répondez <b>au professeur</b>.','COI','lui','Vous lui répondez.'],
+['Je donne le livre <b>à Sophie</b>.','COI','lui','Je lui donne le livre.'],
+['Je donne <b>le livre</b> à Sophie.','COD','le','Je le donne à Sophie.'],
+['Tu attends <b>ta copine</b> ?','COD','l\'','Tu l\'attends ?'],
+['Il ressemble <b>à sa mère</b>.','COI','lui','Il lui ressemble.'],
+['On achète <b>ce gâteau</b>.','COD','l\'','On l\'achète.'],
+['Je dis bonjour <b>aux voisins</b>.','COI','leur','Je leur dis bonjour.'],
+['Nous cherchons <b>la gare</b>.','COD','la','Nous la cherchons.'],
+['Elle demande l\'heure <b>à un passant</b>.','COI','lui','Elle lui demande l\'heure.']];
+MAX.cod=COD.length*2;
+{let q,i,ok;const st=$('#codStage');
+const start=()=>{q=spread(COD,x=>x[1]);i=0;ok=0;show()};
+const show=()=>{$('#codBar').style.width=i/q.length*100+'%';if(i>=q.length)return endCard(st,'cod',ok,start);const [s,t,p,r]=q[i];
+st.innerHTML=hud(i,q.length,ok,MAX.cod,'Предложение')+`<div class="step">Шаг 1 из 2</div><div class="sent">${s} ${sayBtn(s.replace(/<\/?b>/g,''))}</div><p class="ru">Выделенное слово — это…</p>
+<div class="row"><button class="b" data-v="COD">COD<br><small>без предлога</small></button><button class="b" data-v="COI">COI<br><small>с «à»</small></button></div><div class="fb" id="cFb"></div>`;
+st.querySelectorAll('.b').forEach(b=>b.onclick=()=>{st.querySelectorAll('.b').forEach(x=>x.disabled=true);const good=b.dataset.v===t;
+if(good){ok++;b.classList.add('ok')}else{b.classList.add('no');st.querySelector(`[data-v="${t}"]`).classList.add('ok')}
+$('#cFb').innerHTML=good?'<span class="good">Oui !</span>':`<span class="bad">Это ${t}: ${t==='COI'?'есть предлог à':'нет предлога'}</span>`;setTimeout(()=>step2(s,t,p,r),good?700:1700)})};
+const step2=(s,t,p,r)=>{const rr=r.replace(new RegExp('\\b'+p+(p.endsWith("'")?'':'\\b')),'<span class="gap">?</span>');
+st.innerHTML=hud(i,q.length,ok,MAX.cod,'Предложение')+`<div class="step">Шаг 2 из 2</div><div class="sent">${s}</div><div class="pic" style="font-size:44px">⬇️</div><div class="sent" id="cR">${rr}</div>
+<div class="row">${shuf(['le','la','l\'','les','lui','leur']).map(x=>`<button class="b" data-v="${x}">${x}</button>`).join('')}</div><div class="fb" id="cFb"></div>`;
+st.querySelectorAll('.row .b').forEach(b=>b.onclick=()=>{st.querySelectorAll('.row .b').forEach(x=>{x.disabled=true;if(x.dataset.v===p)x.classList.add('ok')});const good=b.dataset.v===p;
+$('#cR').innerHTML=r+' '+sayBtn(r);speak(r);
+if(good){ok++;burst(b);$('#cFb').innerHTML='<span class="good">Parfait !</span>'}else{b.classList.add('no');$('#cFb').innerHTML=`<span class="bad">Правильно: ${p}${p==="l'"?' (перед гласной)':''}</span>`}
+setTimeout(()=>{i++;show()},good?1300:2600)})};
+start()}
+
+/* ---------- 5 word order ---------- */
+const ORD=[
+['Je ne lui parle pas.','Я с ним не разговариваю.'],
+['Nous leur téléphonons.','Мы им звоним.'],
+['Elle ne l\' aide pas.','Она ему не помогает.'],
+['Je vais lui écrire.','Я собираюсь ему написать.'],
+['Je lui ai téléphoné.','Я ему позвонил.'],
+['Vous ne les attendez pas ?','Вы их не ждёте?'],
+['Tu peux lui répondre ?','Ты можешь ему ответить?'],
+['Il ne leur a pas répondu.','Он им не ответил.'],
+['On va les inviter.','Мы их пригласим.'],
+['Je la regarde souvent.','Я часто её смотрю (телевизор).'],
+['Tu ne lui dis pas bonjour ?','Ты не говоришь ему «привет»?'],
+['Nous allons leur écrire.','Мы им напишем.']];
+MAX.ordre=ORD.length*2;
+{let q,i,ok,picked;const st=$('#ordStage');
+const start=()=>{q=shuf(ORD);i=0;ok=0;show()};
+const words=s=>s.replace(/([.?])$/,' $1').split(' ').filter(w=>w&&w!=='.'&&w!=='?');
+const show=()=>{$('#ordBar').style.width=i/q.length*100+'%';if(i>=q.length)return endCard(st,'ordre',ok,start);
+const [s,ru]=q[i];const w=words(s);picked=[];let order=shuf(w.map((x,n)=>({x,n})));if(order.every((o,k)=>o.n===k))order=order.reverse();
+st.innerHTML=hud(i,q.length,ok,MAX.ordre,'Фраза')+`<div class="pic" style="font-size:56px">🧩</div><div class="big" style="font-size:22px">${ru}</div><p class="ru">2 балла за фразу</p><div class="answer" id="oA"></div>
+<div class="row" id="oT">${order.map(o=>`<button class="tile" data-n="${o.n}">${o.x}</button>`).join('')}</div>
+<div class="row"><button class="b" id="oReset">Сбросить</button><button class="b primary" id="oCheck">Проверить</button></div><div class="fb" id="oFb"></div>`;
+const draw=()=>{$('#oA').innerHTML=picked.map((n,k)=>`<button class="tile" data-k="${k}">${w[n]}</button>`).join('')||'<span class="ru">…</span>';
+st.querySelectorAll('#oT .tile').forEach(t=>t.classList.toggle('used',picked.includes(+t.dataset.n)));
+$('#oA').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{picked.splice(+t.dataset.k,1);draw()})};
+st.querySelectorAll('#oT .tile').forEach(t=>t.onclick=()=>{if(!picked.includes(+t.dataset.n)){picked.push(+t.dataset.n);draw()}});
+$('#oReset').onclick=()=>{picked=[];draw()};
+$('#oCheck').onclick=()=>{if(picked.length<w.length){$('#oFb').innerHTML='<span class="bad">Используй все слова</span>';return}
+const got=picked.map(n=>w[n]).join(' ');const good=got===w.join(' ');const nice=s.replace("l' ","l'");
+$('#oCheck').disabled=true;speak(nice);
+if(good){ok+=2;burst($('#oCheck'));$('#oFb').innerHTML=`<span class="good">Bravo ! ${nice}</span> ${sayBtn(nice)}`}
+else $('#oFb').innerHTML=`<span class="bad">Правильно: ${nice}</span> ${sayBtn(nice)}`;
+setTimeout(()=>{i++;show()},good?1600:3200)};draw()};
+start()}
+
+/* ---------- 6 blitz ---------- */
+const BL=[
+['Je ___ vois.','Anne','la'],['Il ___ écrit.','à ses cousins','leur'],['Nous ___ aimons.','ce film','l\''],['Tu ___ appelles ?','tes parents','les'],
+['Elle ___ demande l\'heure.','au garçon','lui'],['On ___ attend.','Pierre','l\''],['Je ___ dis bonjour.','aux voisins','leur'],['Vous ___ cherchez ?','la gare','la'],
+['Ils ___ offrent des fleurs.','à leur mère','lui'],['Je ___ écoute.','ce podcast','l\''],['Tu ___ réponds.','à Sarah','lui'],['Elle ___ invite.','Marc et Léo','les'],
+['Nous ___ aidons.','nos amis','les'],['Ce film ___ plaît.','à Julie','lui'],['Je ___ prends.','le train','le'],['On ___ donne les clés.','aux étudiants','leur'],
+['Je ___ regarde.','la télé','la'],['Tu ___ obéis.','à tes parents','leur'],['Il ___ connaît.','le directeur','le'],['Je ___ téléphone.','à mon frère','lui'],
+['Elle ___ paie.','les billets','les'],['Nous ___ parlons.','à la directrice','lui'],['Je ___ fais.','le gâteau','le'],['Vous ___ ressemblez.','à vos sœurs','leur']];
+MAX.chrono=BL.length;
+{const st=$('#chStage');let t,tm,pts,streak,cur,pool,n,wrong;
+const intro=()=>{clearInterval(tm);st.innerHTML=`<div class="pic">⏱️</div><div class="big">${BL.length} вопросов · 60 секунд</div><p class="ru">Максимум: ${MAX.chrono} баллов · Лучший результат: ${BEST.chrono||0} / ${MAX.chrono}</p><div class="row"><button class="b primary" id="go">Commencer !</button></div>`;$('#go').onclick=run};
+const run=()=>{t=60;pts=0;streak=0;n=0;wrong=0;pool=spread(BL,x=>x[2]);
+st.innerHTML=`<div class="timer" id="tT">60</div><div class="hud" id="tHud"></div><div class="stats"><span id="tS">Серия: 0 🔥</span></div>
+<div class="sent" id="tQ" style="margin-top:18px"></div><p class="ru" id="tH"></p><div class="row" id="tB">${['le','la','l\'','les','lui','leur'].map(x=>`<button class="b" data-v="${x}">${x}</button>`).join('')}</div><div class="fb" id="tF"></div>`;
+st.querySelectorAll('#tB .b').forEach(b=>b.onclick=()=>ans(b));next();
+tm=setInterval(()=>{t--;$('#tT').textContent=t;if(t<=0)fin()},1000)};
+const next=()=>{if(n>=pool.length)return fin();cur=pool[n];$('#tHud').innerHTML=`<span>Вопрос <b>${n+1}</b> из ${pool.length}</span><span>Баллы <b>${pts}</b> / ${MAX.chrono}</span>`;$('#tQ').innerHTML=cur[0].replace('___','<span class="gap">?</span>');$('#tH').textContent='→ '+cur[1]};
+const ans=b=>{if(t<=0||n>=pool.length)return;const good=b.dataset.v===cur[2];
+if(good){streak++;pts++;$('#tF').innerHTML=`<span class="good">+1</span>`}
+else{streak=0;wrong++;$('#tF').innerHTML=`<span class="bad">${cur[0].replace('___',cur[2]).replace("l' ","l'")}</span>`}
+b.classList.add(good?'ok':'no');setTimeout(()=>b.classList.remove('ok','no'),300);
+$('#tS').textContent='Серия: '+streak+' 🔥';n++;next()};
+const fin=()=>{if(!tm&&t<=0)return;clearInterval(tm);tm=null;const prev=BEST.chrono||0;save('chrono',pts);const rec=pts>prev;
+st.innerHTML=`<div class="end"><div class="pic">${pts>=MAX.chrono?'🏆':rec?'🥇':'⏰'}</div><div class="big">${pts} / ${MAX.chrono} баллов</div><p class="ru">Отвечено: ${n} из ${pool.length} · Ошибок: ${wrong}${t<=0?' · Время вышло':' · Осталось '+t+' с'}</p><p class="ru">${rec?'Новый рекорд!':'Лучший результат: '+BEST.chrono+' / '+MAX.chrono}</p><div class="row"><button class="b primary" id="go">Encore !</button></div></div>`;$('#go').onclick=run;if(rec)burst($('#go'))};
+window.__blitzStop=intro;intro()}
+
+/* ---------- 7 detective ---------- */
+const DET=[
+['— Tu <b>lui</b> téléphones souvent ?',['🧑 à ton frère','👫 à tes amis','📺 la télé'],0,'lui = à + один человек'],
+['— Je <b>les</b> regarde tous les soirs.',['📰 les infos','🧓 à mes grands-parents','👩 ma sœur'],0,'les = COD, мн. число, без à'],
+['— Nous <b>leur</b> écrivons une carte.',['👴👵 à nos grands-parents','✉️ la lettre','👩 à notre tante'],0,'leur = à + несколько человек'],
+['— Elle <b>l\'</b>attend depuis une heure.',['🚌 le bus','👥 ses amis','👨 à son père'],0,'l\' = le/la перед гласной, COD'],
+['— Tu <b>la</b> cherches ?',['🔑 la clé','🔑🔑 les clés','👩 à Marie'],0,'la = COD, женский род, ед. число'],
+['— Je <b>lui</b> ressemble beaucoup.',['👩 à ma mère','👨‍👩 à mes parents','📷 la photo'],0,'ressembler à + 1 человек = lui'],
+['— Il <b>les</b> aide avec les devoirs.',['🧒🧒 ses enfants','👦 son fils','📚 aux livres'],0,'aider qqn — COD! les = мн. число'],
+['— On <b>leur</b> pose une question.',['👩‍🏫👨‍🏫 aux professeurs','❓ la question','👨‍🏫 au professeur'],0,'leur = à + мн. число'],
+['— Vous <b>le</b> prenez ?',['🚇 le métro','🚕 la voiture','👨 à Paul'],0,'le = COD, мужской род'],
+['— Ce cadeau <b>lui</b> plaît ?',['👧 à ta fille','👧👦 à tes enfants','🎁 le cadeau'],0,'plaire à + 1 человек = lui'],
+['— Je <b>la</b> regarde chaque soir.',['📺 la télé','👫 à mes amis','🎬 le film'],0,'la = COD, женский род'],
+['— Il <b>leur</b> obéit toujours.',['👨‍👩 à ses parents','👨 à son père','📜 les règles'],0,'obéir à + несколько человек = leur']];
+MAX.detective=DET.length;
+{let q,i,ok,lastPos=-1;const st=$('#detStage');
+const start=()=>{q=spread(DET,x=>x[0].match(/<b>(.*?)<\/b>/)[1]);i=0;ok=0;show()};
+const show=()=>{$('#detBar').style.width=i/q.length*100+'%';if(i>=q.length)return endCard(st,'detective',ok,start);const [s,o,a,why]=q[i];
+let opts;do{opts=shuf(o.map((x,n)=>({x,n})))}while(opts.findIndex(z=>z.n===a)===lastPos);lastPos=opts.findIndex(z=>z.n===a);
+st.innerHTML=hud(i,q.length,ok,MAX.detective)+`<div class="pic">🕵️</div><div class="sent">${s} ${sayBtn(s.replace(/<\/?b>|— /g,''))}</div><p class="ru">О ком / о чём говорят?</p>
+<div class="row">${opts.map(z=>`<button class="b" data-n="${z.n}">${z.x}</button>`).join('')}</div><div class="fb" id="dFb"></div>`;
+st.querySelectorAll('.b').forEach(b=>b.onclick=()=>{st.querySelectorAll('.b').forEach(x=>{x.disabled=true;if(+x.dataset.n===a)x.classList.add('ok')});const good=+b.dataset.n===a;
+if(good){ok++;burst(b);$('#dFb').innerHTML=`<span class="good">Élémentaire ! ${why}</span>`}else{b.classList.add('no');$('#dFb').innerHTML=`<span class="bad">${why}</span>`}
+setTimeout(()=>{i++;show()},good?1500:2800)})};
+start()}
+
+/* ---------- nav ---------- */
+const TABS=[['regles','📒','Шпаргалка'],['tri','🗂️','Сортировка'],['images','🖼️','Картинки'],['memory','🃏','Мемори'],['cod','🎯','COD/COI'],['ordre','🧩','Порядок слов'],['chrono','⏱️','Блиц'],['detective','🕵️','Детектив']];
+$('#nav').innerHTML=TABS.map(([id,e,l])=>`<a href="#${id}" data-id="${id}">${e} ${l}${id in MAX?' <span class="d"></span>':''}</a>`).join('');
+loadBest();total();
+const route=()=>{const id=(location.hash||'#regles').slice(1);const ok=TABS.some(x=>x[0]===id)?id:'regles';
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===ok));
+document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===ok));
+if(ok!=='chrono'&&window.__blitzStop)window.__blitzStop()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
